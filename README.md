@@ -155,6 +155,6 @@ This project currently uses sample order data stored in a Python dictionary. It 
 
 ## Author
 
-**Shamini Govindaraj**
+**Shamini Govindharaj**
 
 B.Tech – Information Technology
