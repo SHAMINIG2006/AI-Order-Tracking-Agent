@@ -50,5 +50,3 @@ An AI-powered support ticket triage agent built using Python and Google's Gemini
    python -m unittest test_safety_cap.py -v
    ```
 
-## Note
-Do not upload your actual `.env` file or API key to GitHub.
