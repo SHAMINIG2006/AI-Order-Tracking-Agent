@@ -1,0 +1,126 @@
+{
+    "total_tickets": 10,
+    "processed": 10,
+    "failed": [],
+    "results": [
+        {
+            "ticket_id": "T001",
+            "category": "billing",
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "check_refund_eligibility"
+            ],
+            "drafted_reply": "Thank you for contacting us about order A123. Order A123 status: Delivered Order A123 is eligible for a refund. Our support team can assist you with the next steps. Please note that no refund has been processed yet.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T002",
+            "category": "shipping",
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status"
+            ],
+            "drafted_reply": "Thank you for contacting us. Order A125 status: Shipped Our support team can help you with your delivery enquiry.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T003",
+            "category": "bug",
+            "tools_called": [
+                "classify_ticket_category"
+            ],
+            "drafted_reply": "Thank you for reporting this technical issue. Please share the steps that caused the problem and any error message you received. Our technical support team will investigate.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T004",
+            "category": "billing",
+            "tools_called": [
+                "classify_ticket_category"
+            ],
+            "drafted_reply": "Thank you for contacting us about your payment. Please share your order ID or transaction reference so our billing team can investigate.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T005",
+            "category": "shipping",
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status"
+            ],
+            "drafted_reply": "Thank you for contacting us. Order A123 status: Delivered Our support team can help you with your delivery enquiry.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T006",
+            "category": "billing",
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "check_refund_eligibility"
+            ],
+            "drafted_reply": "Thank you for contacting us about order C300. Order C300 status: Delivered Order C300 is eligible for a refund. Our support team can assist you with the next steps. Please note that no refund has been processed yet.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T007",
+            "category": "bug",
+            "tools_called": [
+                "classify_ticket_category"
+            ],
+            "drafted_reply": "Thank you for reporting this technical issue. Please share the steps that caused the problem and any error message you received. Our technical support team will investigate.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T008",
+            "category": "shipping",
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status"
+            ],
+            "drafted_reply": "Thank you for contacting us. Order D400 status: Delivered Our support team can help you with your delivery enquiry.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T009",
+            "category": "billing",
+            "tools_called": [
+                "classify_ticket_category"
+            ],
+            "drafted_reply": "Thank you for contacting us about your payment. Please share your order ID or transaction reference so our billing team can investigate.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        },
+        {
+            "ticket_id": "T010",
+            "category": "shipping",
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "check_refund_eligibility"
+            ],
+            "drafted_reply": "Thank you for contacting us about order E500. Order E500 status: Processing Order E500 is not currently eligible for a refund. Our support team can assist you with the next steps. Please note that no refund has been processed yet.",
+            "tool_rounds": 0,
+            "safety_cap_reached": false,
+            "execution_mode": "LOCAL_FALLBACK"
+        }
+    ]
+}

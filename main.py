@@ -1,5 +1,9 @@
 
 import os
+import json
+import time
+import logging
+
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -91,22 +95,17 @@ CUSTOMERS = {
 # 3. TOOL 1: LOOKUP ORDER STATUS
 # ==========================================
 
-def lookup_order_status(order_id: str) -> dict:
+def check_refund_eligibility(order_id: str) -> str:
 
-    order_id = order_id.strip().upper()
+    order_id = str(order_id).strip().upper()
 
-    if order_id in ORDERS:
-        return {
-            "found": True,
-            "order_id": order_id,
-            **ORDERS[order_id]
-        }
+    if order_id not in orders:
+        return f"Order {order_id} was not found."
 
-    return {
-        "found": False,
-        "order_id": order_id,
-        "message": "Order not found"
-    }
+    if orders[order_id]["refund_eligible"]:
+        return f"Order {order_id} is eligible for a refund."
+
+    return f"Order {order_id} is not currently eligible for a refund."
 
 
 # ==========================================
@@ -271,7 +270,7 @@ def ask_gemini(user_message):
 
     tool_results = []
 
-    for function_call in function_calls:
+    if order_id:
 
         tool_result = execute_tool(function_call)
 

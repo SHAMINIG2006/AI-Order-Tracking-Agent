@@ -1,0 +1,73 @@
+
+[
+  {
+    "ticket_id": "T001",
+    "subject": "Refund for damaged product",
+    "body": "I received a damaged product. I want to return it and get a refund. Please check my order.",
+    "customer_email": "customer1@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T002",
+    "subject": "Order delivery delayed",
+    "body": "My package has not arrived yet. Please tell me the current delivery status.",
+    "customer_email": "customer2@example.com",
+    "order_id": "A125"
+  },
+  {
+    "ticket_id": "T003",
+    "subject": "Application crashing",
+    "body": "The mobile application crashes whenever I click the login button.",
+    "customer_email": "customer3@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T004",
+    "subject": "Duplicate payment",
+    "body": "I was charged twice for the same purchase. Please investigate this billing issue.",
+    "customer_email": "customer4@example.com",
+    "order_id": "B200"
+  },
+  {
+    "ticket_id": "T005",
+    "subject": "Wrong tracking information",
+    "body": "The tracking page shows an incorrect delivery status. Please check my shipment.",
+    "customer_email": "customer5@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T006",
+    "subject": "Request for refund",
+    "body": "I no longer need this product. Can you check whether my order is eligible for a refund?",
+    "customer_email": "customer6@example.com",
+    "order_id": "C300"
+  },
+  {
+    "ticket_id": "T007",
+    "subject": "Unable to access account",
+    "body": "I cannot log into my account. The website displays an error message.",
+    "customer_email": "customer7@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T008",
+    "subject": "Missing package",
+    "body": "The order tracking says delivered, but I have not received my package.",
+    "customer_email": "customer8@example.com",
+    "order_id": "D400"
+  },
+  {
+    "ticket_id": "T009",
+    "subject": "Invoice request",
+    "body": "I need a copy of my invoice for the purchase I made.",
+    "customer_email": "customer9@example.com",
+    "order_id": "B200"
+  },
+  {
+    "ticket_id": "T010",
+    "subject": "Confusing support request",
+    "body": "My payment is showing as completed but my package is delayed. I also see a login error and I am unsure whether I should request a refund. Please investigate everything.",
+    "customer_email": "customer10@example.com",
+    "order_id": "E500"
+  }
+]
