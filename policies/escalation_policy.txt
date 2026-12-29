@@ -1,0 +1,24 @@
+COMPANY POLICY: CUSTOMER ESCALATION
+
+Policy ID: ESC-001
+
+1. Customers reporting repeated delivery
+failures should be escalated to a
+senior support representative.
+
+2. Payment disputes and suspected
+unauthorized transactions must be
+escalated to the payments team.
+
+3. If a policy does not provide a clear
+answer, the support agent must not
+invent a company rule.
+
+4. The agent must state that the policy
+cannot currently be confirmed and
+request human support review.
+
+5. Customer complaints involving
+multiple unresolved issues should be
+forwarded to the escalation team.
+

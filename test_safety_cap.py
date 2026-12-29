@@ -1,137 +1,88 @@
-
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
-from main import (
-    run_agent,
-    classify_ticket_category,
-    lookup_order_status,
-    check_refund_eligibility
-)
+import main
 
-
-# ============================================================
-# FAKE GEMINI RESPONSE
-# ============================================================
 
 class FakeResponse:
-
     def __init__(self):
-
-        self.function_calls = [
-            SimpleNamespace(
-                name="classify_ticket_category",
-                args={
-                    "text": "refund delivery login error"
-                }
-            )
-        ]
-
-        self.candidates = [
-            SimpleNamespace(
-                content=SimpleNamespace(
-                    role="model",
-                    parts=[]
-                )
-            )
-        ]
-
+        self.function_calls = [SimpleNamespace(
+            name="classify_ticket_category",
+            args={"text": "refund delivery login error"},
+        )]
+        self.candidates = [SimpleNamespace(content=SimpleNamespace(role="model", parts=[]))]
         self.text = None
 
 
-# ============================================================
-# FAKE GEMINI CLIENT
-# ============================================================
-
 class FakeModels:
-
     def __init__(self):
         self.request_count = 0
 
     def generate_content(self, model, contents, config):
-
         self.request_count += 1
-
         return FakeResponse()
 
 
 class FakeClient:
-
     def __init__(self):
         self.models = FakeModels()
 
 
-# ============================================================
-# UNIT TESTS
-# ============================================================
-
-class TestSupportAgent(unittest.TestCase):
-
-    def test_safety_cap(self):
-
-        fake_client = FakeClient()
-
-        ticket = {
-            "ticket_id": "TEST001",
-            "subject": "Safety cap test",
-            "message": "refund delivery login error",
-            "order_id": None
-        }
-
-        result = run_agent(
-            ticket,
-            client_override=fake_client,
-            max_tool_rounds=2
+class TestSafetyCap(unittest.TestCase):
+    def test_agent_stops_after_two_tool_rounds(self):
+        fake = FakeClient()
+        result = main.run_agent(
+            {"ticket_id": "TEST001", "subject": "Safety cap", "message": "refund delivery login error"},
+            client_override=fake,
+            max_tool_rounds=2,
         )
-
         self.assertEqual(result["tool_rounds"], 2)
         self.assertTrue(result["safety_cap_reached"])
         self.assertEqual(len(result["tools_called"]), 2)
-        self.assertEqual(result["category"], "shipping")
-        self.assertEqual(fake_client.models.request_count, 3)
+        self.assertEqual(fake.models.request_count, 3)
         self.assertTrue(result["drafted_reply"])
 
-    def test_shipping_classification(self):
+    def test_accepts_fake_response_without_function_calls_attribute(self):
+        class ResponseWithoutDirectCalls:
+            text = "Completed"
+            candidates = [SimpleNamespace(content=SimpleNamespace(parts=[]))]
+        self.assertEqual(main._function_calls(ResponseWithoutDirectCalls()), [])
+        self.assertEqual(main._response_text(ResponseWithoutDirectCalls()), "Completed")
 
-        self.assertEqual(
-            classify_ticket_category("My package is delayed"),
-            "shipping"
-        )
+    def test_shipping_classification(self):
+        self.assertEqual(main.classify_ticket_category("My package is delayed"), "shipping")
 
     def test_billing_classification(self):
+        self.assertEqual(main.classify_ticket_category("I was charged twice"), "billing")
 
-        self.assertEqual(
-            classify_ticket_category("I was charged twice"),
-            "billing"
-        )
+    def test_refund_takes_priority_over_delivery_word(self):
+        self.assertEqual(main.classify_ticket_category("Refund for damaged delivery"), "billing")
 
     def test_bug_classification(self):
-
-        self.assertEqual(
-            classify_ticket_category("My application crashes"),
-            "bug"
-        )
+        self.assertEqual(main.classify_ticket_category("My application crashes"), "bug")
 
     def test_other_classification(self):
-
-        self.assertEqual(
-            classify_ticket_category("What are your store timings?"),
-            "other"
-        )
+        self.assertEqual(main.classify_ticket_category("What are your store timings?"), "other")
 
     def test_order_lookup(self):
+        result = main.lookup_order_status("A123")
+        self.assertTrue(result["found"])
+        self.assertEqual(result["status"], "Shipped")
 
-        self.assertIn(
-            "Delivered",
-            lookup_order_status("A123")
-        )
+    def test_refund_check_is_not_approval(self):
+        result = main.check_refund_eligibility("A127")
+        self.assertTrue(result["eligible"])
+        self.assertFalse(result["approval"])
 
-    def test_refund_eligibility(self):
+    def test_customer_lookup(self):
+        result = main.lookup_customer("arun@example.com")
+        self.assertTrue(result["found"])
+        self.assertEqual(result["name"], "Arun")
 
-        self.assertIn(
-            "eligible",
-            check_refund_eligibility("A123")
-        )
+    def test_invalid_tool_round_limit(self):
+        with self.assertRaises(ValueError):
+            main.run_agent({"message": "hello"}, client_override=FakeClient(), max_tool_rounds=0)
 
 
 if __name__ == "__main__":

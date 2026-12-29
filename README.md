@@ -1,17 +1,18 @@
-# AI Support Ticket Triage Agent
+
+# AI Order Tracking Agent with RAG
 
 ## Project Overview
-An AI-powered support ticket triage agent built using Python and Google's Gemini API. It classifies customer support tickets, checks order status, and verifies refund eligibility.
 
-## Features
-- Classifies tickets into Billing, Shipping, Bug, and Other.
-- Looks up order status.
-- Checks refund eligibility.
-- Supports multi-turn tool calling.
-- Includes a maximum tool-round safety limit.
-- Provides a local fallback when Gemini API quota is unavailable.
+An AI-powered customer support ticket
+triage agent built using Python and
+Google Gemini API.
+
+This project combines tool calling with
+Retrieval-Augmented Generation (RAG)
+to generate policy-grounded customer replies.
 
 ## Technologies Used
+
 - Python
 - Google Gemini API
 - google-genai
@@ -50,3 +51,5 @@ An AI-powered support ticket triage agent built using Python and Google's Gemini
    python -m unittest test_safety_cap.py -v
    ```
 
+## Note
+Do not upload your actual `.env` file or API key to GitHub.
