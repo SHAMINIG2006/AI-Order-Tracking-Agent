@@ -1,0 +1,99 @@
+
+[
+  {
+    "ticket_id": "EVAL-001",
+    "subject": "Order tracking request",
+    "body": "My order A123 has been shipped. Please provide the tracking update.",
+    "order_id": "A123",
+    "expected_category": "shipping",
+    "expected_policy_source": null
+  },
+  {
+    "ticket_id": "EVAL-002",
+    "subject": "Delayed delivery",
+    "body": "My package delivery is delayed. What is the delivery estimate?",
+    "order_id": "A124",
+    "expected_category": "shipping",
+    "expected_policy_source": "shipping_policy.txt"
+  },
+  {
+    "ticket_id": "EVAL-003",
+    "subject": "Duplicate payment",
+    "body": "I was charged twice for order A124. Please investigate the duplicate payment.",
+    "order_id": "A124",
+    "expected_category": "billing",
+    "expected_policy_source": null
+  },
+  {
+    "ticket_id": "EVAL-004",
+    "subject": "Refund processing",
+    "body": "I cancelled order A127. What is the refund processing time?",
+    "order_id": "A127",
+    "expected_category": "billing",
+    "expected_policy_source": "refund_policy.txt"
+  },
+  {
+    "ticket_id": "EVAL-005",
+    "subject": "Refund request",
+    "body": "I want a refund for order A125. How long will it take?",
+    "order_id": "A125",
+    "expected_category": "billing",
+    "expected_policy_source": "refund_policy.txt"
+  },
+  {
+    "ticket_id": "EVAL-006",
+    "subject": "Application crashing",
+    "body": "The application crashes every time I open the login screen.",
+    "order_id": null,
+    "expected_category": "bug",
+    "expected_policy_source": null
+  },
+  {
+    "ticket_id": "EVAL-007",
+    "subject": "Login error",
+    "body": "I get an error when logging into my account. The app is not working.",
+    "order_id": null,
+    "expected_category": "bug",
+    "expected_policy_source": null
+  },
+  {
+    "ticket_id": "EVAL-008",
+    "subject": "Courier tracking",
+    "body": "My parcel has not arrived and the courier tracking has not updated.",
+    "order_id": "A126",
+    "expected_category": "shipping",
+    "expected_policy_source": null
+  },
+  {
+    "ticket_id": "EVAL-009",
+    "subject": "Product availability",
+    "body": "I want to know whether you have a blue backpack in stock.",
+    "order_id": null,
+    "expected_category": "other",
+    "expected_policy_source": null
+  },
+  {
+    "ticket_id": "EVAL-010",
+    "subject": "Technical escalation",
+    "body": "The application crashes. What is the escalation process for unresolved technical issues?",
+    "order_id": null,
+    "expected_category": "bug",
+    "expected_policy_source": "escalation_policy.txt"
+  },
+  {
+    "ticket_id": "EVAL-011",
+    "subject": "Cancellation policy",
+    "body": "Please explain the cancellation policy. I want to cancel my order and request a refund.",
+    "order_id": "A127",
+    "expected_category": "billing",
+    "expected_policy_source": "cancellation_policy.txt"
+  },
+  {
+    "ticket_id": "EVAL-012",
+    "subject": "Shipping policy",
+    "body": "Can you tell me the shipping policy and expected delivery timeframe for order A128?",
+    "order_id": "A128",
+    "expected_category": "shipping",
+    "expected_policy_source": "shipping_policy.txt"
+  }
+]
